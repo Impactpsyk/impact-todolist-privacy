@@ -38,7 +38,7 @@ a {
 
 <h1>Privacy Policy for Impact To Do List</h1>
 
-<p>Last updated: October 3, 2026</p>
+<p>Last updated: December 7, 2026</p>
 
 <p>
 Impact To Do List is developed by Impact Group. This Privacy Policy describes how data is handled within the app. Impact To Do List is designed to store data locally on the user's device unless the user chooses to export, back up, sync, or share it through app features.
@@ -51,16 +51,20 @@ Impact To Do List is a local-first application. App data — including tasks, no
 </p>
 
 <p>
-No cloud database, remote backend, or server-side storage is used for app data.
+There is no account, no cloud database and no server of its own that stores your app data. The one optional exception is an <strong>internet sync relay</strong>: it is switched off by default, the app has no built-in address for one, and it holds only messages that your phone has already encrypted (see <strong>Internet Sync</strong> below).
 </p>
 
 <p>Data leaves the device in the following circumstances:</p>
 <ul>
 <li>When the user explicitly initiates an export, backup, sync, or share action</li>
+<li>When the user chooses to send feedback by email, to share the app with a friend, or to open the app's Google Play page (see <strong>Help, Feedback and Sharing</strong> below)</li>
 <li>When the advertising SDK (Google AdMob) communicates with Google's servers</li>
+<li>When the Google ML Kit library used for QR code scanning sends technical diagnostics to Google</li>
 <li>When map tiles are fetched from OpenStreetMap servers</li>
 <li>When reverse geocoding is performed through the device's platform geocoder</li>
 <li>When Wi-Fi sync exchanges data with a paired device on the local network</li>
+<li>When Bluetooth sync, if you switch it on, exchanges data with the paired phone you chose (see <strong>Bluetooth Sync</strong>)</li>
+<li>When internet sync, if you switch it on and enter a relay address, sends encrypted sync messages through that relay until your other phone collects them (see <strong>Internet Sync</strong>)</li>
 </ul>
 
 <h2>Data Types</h2>
@@ -70,7 +74,7 @@ No cloud database, remote backend, or server-side storage is used for app data.
 <li><strong>Tasks:</strong> titles, notes, priorities, statuses, due dates, reminders, categories, checklists, favorites, GPS locations</li>
 <li><strong>Focus sessions:</strong> timer data, session history, productivity scores</li>
 <li><strong>To Pay records:</strong> payment amounts, categories, due dates</li>
-<li><strong>People:</strong> names used for task assignment</li>
+<li><strong>Profiles and people:</strong> the names, colours and avatars of the profiles of the app (the people tasks belong to or are assigned to), the look chosen for each profile, and who each task is assigned to and was created by. A profile is a label inside the app, not an account</li>
 <li><strong>Lists and groups:</strong> organizational containers for tasks</li>
 <li><strong>Locations:</strong> named places with optional GPS coordinates</li>
 <li><strong>Attachments:</strong> photos captured or selected by the user</li>
@@ -83,10 +87,10 @@ No cloud database, remote backend, or server-side storage is used for app data.
 <h2>Data Usage</h2>
 
 <p>
-Impact Group does not sell personal information. Impact To Do List does not share personal information for cross-context behavioral advertising.
+Impact Group does not sell personal information.
 </p>
 
-<p>The app includes advertising services as described in the Advertising section below.</p>
+<p>The app includes advertising services (Google AdMob), described in the Advertising section below. Unless you choose non-personalized advertising, AdMob may use your device's advertising identifier to personalize the ads you see.</p>
 
 <h2>Advertising</h2>
 
@@ -96,13 +100,14 @@ Impact To Do List displays advertisements provided by Google AdMob. The Google M
 <ul>
 <li>Device information (device model, operating system version)</li>
 <li>App information (app version, bundle ID)</li>
-<li>Advertising identifiers (Android Advertising ID where available)</li>
-<li>IP address (used by Google for ad serving and geographic targeting)</li>
-<li>Ad interaction data (impressions, clicks)</li>
+<li>Advertising identifiers (Android Advertising ID where available, and an app-set ID)</li>
+<li>IP address (used by Google for ad serving and geographic targeting; it may be used to estimate the device's general location)</li>
+<li>Ad interaction data (impressions, clicks, app launches and taps measured by the SDK)</li>
+<li>Diagnostic information about the app and the SDK (such as app launch time and hang rate)</li>
 </ul>
 
 <p>
-This data is processed by Google in accordance with <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.
+This data is sent to Google over an encrypted connection and processed by Google in accordance with <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. You can reset or delete your advertising ID, and opt out of ads personalization, in your Android device's Google/Ads settings.
 </p>
 
 <h3>Consent</h3>
@@ -121,7 +126,7 @@ Where required by applicable law (including GDPR in the EEA), the app presents t
 <h3>Ad Placement</h3>
 
 <p>
-Banner ads appear on passive browsing screens including the Dashboard, Tasks, Calendar, To Pay, Statistics, Completed History, Kanban, Search, Status, Activity, People, Groups, and Map screens. Banner ads do not appear during task creation, editing, Focus sessions, GPS selection, backup/restore, export, sync, donation, settings, or privacy consent flows.
+Banner ads appear on passive browsing screens including the Dashboard, Tasks, Calendar, To Pay, Statistics, Completed History, Kanban, Search, Status, Activity, People, Groups, and Map screens. Banner ads do not appear during task creation, editing, on a task's detail page (where its Focus timer runs), GPS selection, backup/restore, export, sync, donation, settings, or privacy consent flows. Alarm screens never show ads.
 </p>
 
 <p>
@@ -161,11 +166,13 @@ These requests expose the device's IP address and requested map area to those ex
 
 <p>The app requests camera permission for:</p>
 <ul>
-<li>QR code scanning (Wi-Fi sync pairing)</li>
+<li>QR code scanning (pairing your devices for sync)</li>
 <li>Task photo attachments</li>
 </ul>
 
 <p>Photos are stored locally on the device. No images are uploaded to external servers.</p>
+
+<p>QR codes are read on the device by Google's ML Kit barcode-scanning library. The camera image stays on the device; the library may send Google technical diagnostics and usage statistics (such as the device model and Android version, the app's package name and version, a per-installation identifier that is not meant to identify you or your device, performance figures and error codes) over an encrypted connection. Google does not pass this data to third parties.</p>
 
 <h2>Microphone and Voice Notes</h2>
 
@@ -180,24 +187,72 @@ The app requests microphone permission when the user records a voice note for a 
 <li>Task due date reminders</li>
 <li>Overdue alerts</li>
 <li>Daily summary</li>
-<li>Sync notifications</li>
+<li>Sync notifications (for example, "New task received", with the task's title and "From: &lt;profile&gt;", when a paired phone hands you a task)</li>
 <li>Focus session alerts</li>
 <li>To Pay reminders</li>
 </ul>
 
-<p>Notifications are scheduled and delivered locally using the device's notification system. No push notification server is used.</p>
+<p>Notifications are scheduled and delivered locally using the device's notification system. No push notification server is used. A notification about a task that a paired phone sent or assigned to you is created on your phone, from the data that has reached it. Because nothing is pushed to your phone, this happens only while the app is running (in the foreground or in the background, with the screen on or off) and can reach the other phone. If the app has been closed or force-stopped, nothing arrives until it is opened again; the task and its notification then appear. You can switch these alerts off separately under <strong>Settings &gt; Notifications</strong> (<strong>Assignment Alerts</strong>, <strong>Shared Task Changes</strong> and <strong>Shared Task Completed</strong>); switching an alert off never stops the synchronization. Under <strong>Notify for profiles</strong> (in the same place) you can also choose, profile by profile, whether this phone alerts you for the tasks of that profile; that choice stays on this phone and is not sent to the other phone.</p>
 
-<h2>Wi-Fi Sync</h2>
+<h3>Alarm Style reminders</h3>
 
-<p>The app supports optional device-to-device synchronization over a local Wi-Fi network:</p>
+<p>Reminders that use <strong>Alarm Style</strong> (task reminders, To Pay reminders and Focus session completion) are scheduled with Android's alarm system. When one goes off, the app plays the sound you chose (or Impact's built-in bell), vibrates, and can show a full-screen alarm screen, including over the lock screen. All of this happens on the device; nothing is sent to any server.</p>
+
+<p>So that scheduled alarms can be restored after the device restarts - even before it is unlocked for the first time - the app keeps a small private file in the device's protected storage. For each alarm it holds the title, the due time, the alarm's state (scheduled, ringing, postponed, answered, missed or cancelled) and how many times you postponed it. The notes of a task or payment are not kept there and are not shown on the lock screen unless you turn on <strong>Show notes on the lock screen</strong>; otherwise they stay in the app's encrypted storage, which Android makes available only after you unlock the device. Finished alarms are kept for at most 30 days (at most 200 entries) and are then deleted; <strong>Delete all user data</strong> and <strong>Factory reset app</strong> erase them at once, together with any "missed alarm" notification that is still in the notification shade. The file never leaves the device, is excluded from backups, and is never uploaded or shared.</p>
+
+<p>If you tap <strong>Mark as done</strong> on an alarm, the app stops the alarm and keeps one short request in a second small private file in the same protected storage, until the app has marked the item as done in its database (straight away, or the next time the app runs). The request holds only the kind of item, its internal ID and the time you tapped - not its title or its notes. It is deleted once the app has acted on it, and in any case after 30 days (at most 200 requests are kept). It never leaves the device, is excluded from backups, and <strong>Delete all user data</strong> and <strong>Factory reset app</strong> erase it at once.</p>
+
+<h2>Synchronization Between Your Phones</h2>
+
+<p>The app can keep two or more phones up to date with each other. It is optional. You pair two phones by scanning a QR code that one of them shows, and pairing alone shares nothing: no task is sent until you choose what the two phones share (see What You Choose to Share, below). Nearby phones are never trusted automatically. The phones can reach each other in three ways, which you switch on separately: over the local Wi-Fi network, over Bluetooth, or - optionally - through an internet relay. Whichever way is used:</p>
 <ul>
-<li>Sync requires explicit QR code pairing between two devices</li>
-<li>All sync traffic is encrypted with AES-256-GCM</li>
+<li>All sync traffic is encrypted with AES-256-GCM, with a key that comes from the pairing secret</li>
 <li>Authentication is required for every sync exchange</li>
-<li>Unauthenticated requests are rejected</li>
+<li>Unauthenticated, unencrypted, altered and outdated requests are rejected, a request that arrives twice is applied only once, and anything from a phone that is not paired with yours is refused</li>
 <li>The pairing secret never travels over the network — it is exchanged only through the QR code (out-of-band)</li>
+<li>What can be synchronized, once you have chosen to share it: tasks (with their notes, dates, priority, status, place, who they are assigned to and created by and - for a task that has several people - which of them have finished their part), checklists, reminders, recurring rules, lists, places, tags, the names and colours of the profiles of the app, which of those profiles each phone uses (<strong>Use this profile on this phone</strong>; the other phone offers only those as places to send a task), and the names of attachments - not the attachment files, not To Pay records, not your settings</li>
+<li>If you remove a paired phone (<strong>Settings &gt; Sync &amp; Sharing &gt; Paired devices</strong>), your phone stops sending to it and stops accepting from it, and the shared key is erased. This does not delete the data that phone already holds</li>
+</ul>
+
+<h3>What You Choose to Share</h3>
+
+<p>Pairing makes two phones trust each other. It does not share any task by itself. Right after pairing, and later under <strong>Settings &gt; Sync &amp; Sharing &gt; Paired devices &gt; Sharing choices</strong>, you decide what that pair of phones shares. The choice is saved on your phone for each paired phone separately, and you can change it at any time without pairing again:</p>
+<ul>
+<li><strong>Pair only</strong> (the default): nothing is copied and nothing is kept in sync. You can send a single saved task to the paired phone with <strong>Send to Partner</strong> on the task's page; only that task, and the later changes that you or the other person make to it, travel between the two phones. The names and colours of your profiles, and which of them this phone uses, are exchanged, so that the other phone can show who a task is from and let its owner choose who receives a task; no task is sent with them</li>
+<li><strong>Pair and copy history</strong>: a one-time copy of the tasks you choose - by profile and by list, tasks still to do, finished tasks, or both. The receiving phone has to accept the copy first, unless its owner has switched on <strong>Allow a history copy from this device</strong> for the sending phone. Nothing that the receiving phone already has is replaced or deleted, and the copy does not keep the phones in sync afterwards</li>
+<li><strong>Pair and keep in sync</strong>: the tasks you choose stay up to date on both phones - every task of the profiles you share, only the lists you choose, or only tasks made from now on - in the direction you choose: both ways, send only or receive only</li>
+<li><strong>Customize</strong> combines these choices: which profiles and lists, whether to copy history, and the direction</li>
+</ul>
+<p>A task that you did not choose to share is not sent. With three or more phones, every pairing has its own choice: your phone passes a task on to a third phone only if your choice for that phone covers it, and a task that someone sent you by hand is never passed on by your phone.</p>
+
+<h3>Wi-Fi Sync</h3>
+
+<p>Wi-Fi sync exchanges the encrypted messages directly between the two phones over a local Wi-Fi network (or a phone's hotspot):</p>
+<ul>
 <li>Sync data does not leave the local network</li>
 <li>No cloud relay or external server is involved</li>
+<li>If the other phone is no longer at the address the app remembers (a new router address, a hotspot, another network), the app asks the other addresses of your own local network, and only the sync port of private addresses, until your paired phone answers. Each question is encrypted with the key of your pairing, so only your paired phone can answer it; other devices on the network learn nothing, and no task, name or setting is in the question</li>
+</ul>
+
+<h3>Bluetooth Sync</h3>
+
+<p>Bluetooth sync is optional and <strong>off by default</strong>. When you switch it on (<strong>Settings &gt; Sync &amp; Sharing &gt; Sync Hub &gt; Bluetooth sync</strong>) and choose, for each paired phone, which of the phones paired in Android's Bluetooth settings it is, the app exchanges the same encrypted messages with that phone over Bluetooth:</p>
+<ul>
+<li>The app does not scan for Bluetooth devices, does not make your phone discoverable and does not pair phones by itself; it talks only to a phone that you paired in Android's Bluetooth settings and chose in the app</li>
+<li>On Android 12 and later the app asks for the <strong>Nearby devices</strong> permission when you switch Bluetooth sync on; on Android 11 and earlier, Android grants the standard Bluetooth permission when the app is installed. Bluetooth sync does not use your location and does not need location permission</li>
+<li>A Bluetooth device that is not your paired phone is refused and nothing is saved from it</li>
+<li>No external server is involved</li>
+</ul>
+
+<h3>Internet Sync</h3>
+
+<p>Internet sync lets two paired phones that are not on the same network exchange their changes. It is optional, <strong>off by default</strong>, and has <strong>no built-in server address</strong>: it works only after you enter the address (https://) of a relay server under <strong>Settings &gt; Sync &amp; Sharing &gt; Sync Hub &gt; Internet sync</strong> and switch it on. Nothing is sent to a relay while it is off.</p>
+<ul>
+<li>A relay is a mailbox. Your phone encrypts every message with the key of the pairing before it leaves the phone, so the relay cannot read your tasks, notes, names or dates</li>
+<li>The relay holds a sealed message until your other phone has collected it and then deletes it. A message that is never collected is deleted after 14 days (30 days at most). When you remove a paired phone, your phone asks the relay, as soon as it can reach it, to delete everything that belongs to that pairing</li>
+<li>What a relay can see: three identifiers for the pairing that your phones work out with one-way functions, a fingerprint (hash) of the pairing's access token, the sealed message with its size and the times it was stored and expires, a random technical ID of the phone that sent it (not a name), and the IP address of each connection. The relay keeps the IP address in memory only, to limit abuse; it is not written to its database or its log. The hosting provider of a relay may see the IP address in its own network records</li>
+<li>The relay is run by whoever provides the address you enter. The app does not come with an address, and Impact Group receives nothing through internet sync unless you enter the address of a relay that Impact Group operates. If you use a relay run by someone else, that operator's own privacy policy applies to the technical data listed above</li>
+<li>Internet sync works while the app is open. Nothing is pushed to a closed app: changes that are waiting on the relay arrive the next time the app is opened</li>
 </ul>
 
 <h2>Export and Backup</h2>
@@ -207,12 +262,44 @@ The app requests microphone permission when the user records a voice note for a 
 <li>PDF</li>
 <li>XLSX (Excel)</li>
 <li>DOCX (Word)</li>
+<li>Calendar file (.ics) — see <strong>Calendar</strong> below</li>
 <li>Share (Android share sheet)</li>
 <li>Save (file system)</li>
 <li>Print</li>
 </ul>
 
 <p>Exported files are generated locally and shared only when the user explicitly initiates the action.</p>
+
+<h2>Calendar</h2>
+
+<p>Impact To Do List does <strong>not</strong> ask for permission to read or change your calendar, never reads your calendar, and has no account or online connection to any calendar service. Two features let you move tasks into a calendar app, and they work only when you use them:</p>
+<ul>
+<li><strong>Add to calendar</strong> (on the page of a task that has a due date) opens your phone's own calendar app on its "new event" screen, using Android's standard request. The task's title, notes, place, and due date and time are handed to that app so it can fill the screen in. Nothing is saved to your calendar unless you save it there, and Impact To Do List does not learn what you did or which calendar app you used.</li>
+<li><strong>Calendar (.ics)</strong> in <strong>Settings &gt; Export Tasks</strong> creates a standard calendar file of the selected tasks that have a due date (title, notes, place, the coordinates if the task has them, and due date and time). The file is created on your phone, in the same temporary folder as the other exports, and goes nowhere unless you share it or save it. It is a one-time export, not a live sync: later changes made in the app are not copied to your calendar, and changes made in your calendar are not copied back.</li>
+</ul>
+<p>What a calendar app does with an event or file after you hand it over (for example, uploading it to an online account such as Google Calendar) is governed by that app's own privacy policy.</p>
+
+<h2>Help, Feedback and Sharing</h2>
+
+<p><strong>Settings &gt; Help &amp; Feedback</strong> brings together the following. The help pages (questions and answers, and the About screen) are stored in the app and work without an internet connection; they do not use the network.</p>
+<ul>
+<li><strong>Send feedback / Report a problem.</strong> The app has no server and cannot send a message by itself. When you tap <strong>Open email app</strong>, the app opens your email app with a draft addressed to impact.pyk@gmail.com (when you have attached a screenshot, Android may first ask which app to use). Nothing is sent until you press Send in that email app, and you can read, change or delete anything first. The draft contains only what you wrote (the category you picked, an optional subject and your message), plus two things you can choose to add:
+  <ul>
+  <li><strong>Include technical details</strong> - off by default. When you switch it on, the app shows you exactly what would be added before you decide: the app version, the Android version, the phone model, the app language, and the state of the settings that decide whether a reminder can ring (notifications allowed, exact alarms allowed, battery optimisation, battery saver, sound mode, Do Not Disturb, and whether reminders came back after the last restart). It never includes your tasks, notes, names, places, payment records, contacts or advertising identifiers.</li>
+  <li><strong>One screenshot</strong> that you pick yourself with Android's photo picker. The app cannot see your other photos, and needs no photo permission for this. To let your email app attach it, the app keeps a temporary copy in its cache; clearing the app's cache in Android settings removes it.</li>
+  </ul>
+</li>
+<li>If you send us a message, we receive it together with your email address and whatever you chose to include. We use it only to reply and to improve the app; we do not sell it, share it for advertising, or add you to any list. We keep it only as long as needed to deal with your request, and you can ask us to delete it by writing to the same address. Your email app and email provider carry the message under their own privacy policies.</li>
+<li>If no email app is installed, the app says so, shows our address, and offers to pass the text to Android's share sheet instead - you then choose where it goes. The app never claims a message was delivered, because it cannot know.</li>
+<li><strong>Share Impact To Do List</strong> opens Android's share sheet with a short message and a link to the app on Google Play. The message contains no information from the app, and the app does not learn which app you pick or whom you send it to.</li>
+<li><strong>Rate on Google Play</strong> opens the app's page on Google Play (in the Play Store app, or in a browser). The app sends nothing and does not see your rating or review. Rating is optional, never rewarded, and never required.</li>
+<li><strong>Quick tour and tips.</strong> The first time you open the app it offers a short guided tour that you can skip, and later it may show a few small tips, each of which you can dismiss, next to the controls they explain. You can replay the tour at any time from <strong>Settings &gt; Help &amp; Feedback</strong>. So that the same step or tip is not shown twice, the app remembers on the device which ones you have seen or dismissed (a few yes/no flags in its local database). Nothing about this is sent anywhere, and <strong>Delete all user data</strong> and <strong>Factory reset app</strong> clear it.</li>
+<li><strong>Restart notice.</strong> If, after your phone restarted, the phone's own settings stopped Android from starting the app, so that reminders could not ring until you opened it, the app tells you so once for that restart and offers the settings screen that can fix it. So that it does not repeat itself, the app remembers on the device the number Android gives to the restart it has told you about. Nothing about this is sent anywhere, and <strong>Delete all user data</strong> and <strong>Factory reset app</strong> clear it.</li>
+</ul>
+
+<h2>Appearance</h2>
+
+<p>The app can follow your phone's light or dark setting (<strong>Settings &gt; Appearance &gt; Follow system appearance</strong>). To do that it asks Android, on the device, whether the phone is currently in light or dark mode, and it remembers your choice on the device. Nothing is sent anywhere.</p>
 
 <h2>Data Retention</h2>
 
@@ -225,14 +312,14 @@ The app requests microphone permission when the user records a voice note for a 
 <li>Factory Reset (removes all app data)</li>
 </ul>
 
-<p>Impact Group does not retain any user data because no server-side storage exists.</p>
+<p>Apart from messages that you choose to email us (see <strong>Help, Feedback and Sharing</strong>), and apart from the sealed messages that an internet sync relay holds until your other phone has collected them, for 14 days at most by default (see <strong>Internet Sync</strong>), Impact Group does not retain any user data because no other server-side storage exists.</p>
 
 <h2>Data Security</h2>
 
 <ul>
 <li>Task and settings data is stored in a local SQLite database</li>
 <li>Sensitive values (device identity, sync pairing keys) are stored using a combination of secure device storage and the local database</li>
-<li>Wi-Fi sync uses AES-256-GCM authenticated encryption</li>
+<li>Wi-Fi, Bluetooth and internet sync use AES-256-GCM authenticated encryption</li>
 <li>Release builds are signed with the official Impact Group certificate</li>
 </ul>
 
@@ -254,6 +341,16 @@ Impact To Do List includes an optional donation feature that allows users to sup
 Payment processing is handled by the respective external payment service (PayPal or the user's banking app for PromptPay). Impact Group does not receive or store credit card numbers, bank account details, or payment credentials through the app. The app opens the external payment service when the user initiates a donation.
 </p>
 
+<p>
+After the app has been in use for some time it may show, once, a dismissible invitation to support the project (it opens the Support screen; nothing is paid unless you choose to) and, once, an invitation to rate the app on Google Play. Neither collects, stores or sends any information about you beyond remembering on the device that it was shown.
+</p>
+
+<h3>Theme invitation</h3>
+
+<p>
+After the app has been installed for at least a week, it may show a dismissible card inviting you to try the app's themes (it opens Settings &gt; Appearance; no theme is changed unless you choose one). The card can come back at most once a week, and <strong>Don't Show Again</strong> turns it off for good. Like the two invitations above, it collects, stores and sends nothing about you beyond remembering on the device when it was last shown and whether you turned it off.
+</p>
+
 <h2>Third-Party Services</h2>
 
 <table>
@@ -261,8 +358,10 @@ Payment processing is handled by the respective external payment service (PayPal
 <tr><th>Service</th><th>Purpose</th><th>Data Processed</th></tr>
 </thead>
 <tbody>
-<tr><td>Google AdMob</td><td>Advertising</td><td>Device info, ad ID, IP address, ad interactions</td></tr>
+<tr><td>Google AdMob</td><td>Advertising</td><td>Device info, ad ID and app-set ID, IP address, ad interactions, diagnostics</td></tr>
 <tr><td>Google UMP</td><td>Consent management</td><td>Consent status, region detection</td></tr>
+<tr><td>Google ML Kit (barcode scanning)</td><td>Reading QR codes to pair your devices for sync</td><td>The camera image is processed on the device; technical diagnostics and usage statistics are sent to Google</td></tr>
+<tr><td>An internet sync relay (only if you switch on internet sync and enter its address)</td><td>Holding sealed sync messages until your other phone collects them</td><td>Messages the relay cannot read, technical identifiers, message size and times, and the IP address of each connection (see <strong>Internet Sync</strong>); the operator of the address you entered</td></tr>
 <tr><td>OpenStreetMap</td><td>Map tiles</td><td>IP address, requested map area</td></tr>
 <tr><td>unpkg.com</td><td>Map library CDN</td><td>IP address</td></tr>
 <tr><td>Google Geocoding (via Android platform)</td><td>Reverse geocoding</td><td>GPS coordinates (when user captures location)</td></tr>
